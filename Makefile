@@ -5,7 +5,7 @@ GO     ?= go
 # Static, reproducible binaries: no cgo, no local paths embedded.
 BUILD = CGO_ENABLED=0 $(GO) build -trimpath
 
-.PHONY: all build check test lint install uninstall clean
+.PHONY: all build check test lint install uninstall clean srcinfo
 
 all: build
 
@@ -34,3 +34,7 @@ uninstall:
 
 clean:
 	rm -rf build
+
+# Regenerate the AUR metadata after editing packaging/aur/PKGBUILD.
+srcinfo:
+	cd packaging/aur && makepkg --printsrcinfo > .SRCINFO
