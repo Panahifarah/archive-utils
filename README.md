@@ -109,6 +109,38 @@ make uninstall
 
 Use `make install PREFIX=/usr/local` (as root) for a system-wide install.
 
+### Arch Linux package
+
+`packaging/aur/PKGBUILD` builds a package that follows the Arch Go package
+guidelines:
+
+- the binaries are PIE and externally linked with makepkg's flags;
+- they are built with `-trimpath` and a read-only module graph;
+- `check()` runs the tests;
+- the version is stamped from `pkgver`.
+
+The package installs `/usr/bin/x`, `/usr/bin/c` and the docs. It depends on
+`libarchive` and lists the other backends as optional dependencies.
+
+To build and install from the release tag:
+
+```sh
+cd packaging/aur && makepkg -si
+```
+
+To publish a release to the AUR (package name `archive-utils`):
+
+```sh
+git tag v1.0.0 && git push origin v1.0.0   # the PKGBUILD builds from this tag
+make srcinfo                                # after any PKGBUILD change
+git clone ssh://aur@aur.archlinux.org/archive-utils.git ~/aur/archive-utils
+cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO ~/aur/archive-utils/
+cd ~/aur/archive-utils
+git add PKGBUILD .SRCINFO && git commit -m "Update to 1.0.0" && git push
+```
+
+For a later release, update `pkgver`, reset `pkgrel=1`, tag, and repeat.
+
 > **Oh My Zsh users:** the `extract` plugin defines `alias x=extract`, and an
 > alias takes precedence over `~/.local/bin/x` in interactive zsh. Remove
 > `extract` from `plugins=(…)`, or run `unalias x` after OMZ loads. Check
@@ -330,6 +362,7 @@ internal/cli        GNU-style option parser, logger, exit codes, signal-aware ma
 internal/proc       runs backend pipelines (pipefail semantics; SIGTERM on cancel)
 internal/fsx        no-replace rename, read-only-safe move, merge and removal
 internal/progress   zap-style live display: renderer and backend monitor
+packaging/aur       PKGBUILD and .SRCINFO for the AUR
 internal/extract    x: format detection, UDF probe, backends, staging and placement
 internal/create     c: types, profiles, validation, backends
 tests/              end-to-end tests: build both binaries, run real archives
