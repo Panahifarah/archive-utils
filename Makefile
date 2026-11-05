@@ -1,5 +1,6 @@
 PREFIX ?= $(HOME)/.local
 BINDIR ?= $(PREFIX)/bin
+MANDIR ?= $(PREFIX)/share/man
 GO     ?= go
 
 # Static, reproducible binaries: no cgo, no local paths embedded.
@@ -28,9 +29,12 @@ lint:
 install: build
 	install -d '$(DESTDIR)$(BINDIR)'
 	install -m 755 build/x build/c '$(DESTDIR)$(BINDIR)/'
+	install -d '$(DESTDIR)$(MANDIR)/man1'
+	install -m 644 man/x.1 man/c.1 '$(DESTDIR)$(MANDIR)/man1/'
 
 uninstall:
 	rm -f '$(DESTDIR)$(BINDIR)/x' '$(DESTDIR)$(BINDIR)/c'
+	rm -f '$(DESTDIR)$(MANDIR)/man1/x.1' '$(DESTDIR)$(MANDIR)/man1/c.1'
 
 clean:
 	rm -rf build

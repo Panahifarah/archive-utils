@@ -1,0 +1,147 @@
+'\" t
+.TH C 1 2026-11-05 "archive-utils 1.0.0" "User Commands"
+.SH NAME
+c \- create archives with a consistent interface
+.SH SYNOPSIS
+.B c
+.RI [ options ]
+.I output
+.I input
+.RI [ input ...]
+.SH DESCRIPTION
+.B c
+creates an archive with GNU
+.BR tar ,
+Info-ZIP
+.B zip
+or 7-Zip.
+The type comes from the extension of
+.IR output ,
+or from
+.BR \-\-type ;
+an unknown extension without
+.B \-\-type
+is an error, and
+.I output
+is never renamed.
+.PP
+Each input is stored under its own name, the last component of its resolved
+path, wherever it lives.
+A symlink given as an input is followed; symlinks inside directories are
+stored as links.
+Inputs and the output are validated before anything is written.
+The archive is built beside the output and renamed into place only when
+complete, so a failed run never leaves a partial archive.
+.SH OPTIONS
+.TP
+.BR \-t ", " \-\-type " \fITYPE\fR"
+Archive type:
+.BR tar ", " tar.gz ", " tar.bz2 ", " tar.xz ", " tar.zst ", " zip ", " 7z .
+.TP
+.BR \-f ", " \-\-fast
+Favour speed over size.
+.TP
+.BR \-b ", " \-\-best
+Favour size over speed (each tool's highest standard level).
+.TP
+.BR \-q ", " \-\-quiet
+Print errors only.
+.TP
+.BR \-v ", " \-\-verbose
+List archived entries.
+.TP
+.B \-\-force
+Replace an existing output file.
+.TP
+.BI \-\-exclude " NAME"
+Skip files and directories whose name matches the shell glob
+.I NAME
+at any depth. Repeatable. Patterns containing
+.B /
+are rejected.
+.TP
+.BR \-h ", " \-\-help
+Show help and exit.
+.TP
+.B \-\-version
+Show the version and exit.
+.PP
+If both
+.B \-\-fast
+and
+.B \-\-best
+are given, the last one wins.
+.SH EXTENSIONS
+\&.tar, .tar.gz, .tgz, .tar.bz2, .tbz2, .tbz, .tar.xz, .txz, .tar.zst, .tzst,
+\&.zip, .7z (case-insensitive)
+.SH PROFILES
+.TS
+l l l l.
+Type	\-\-fast	default	\-\-best
+tar.gz	gzip \-1	\-6	\-9
+tar.bz2	bzip2 \-1	\-9	\-9
+tar.xz	xz \-T0 \-1	\-6	\-9
+tar.zst	zstd \-T0 \-1	\-3	\-19
+zip	\-1	\-6	\-9
+7z	\-mx=1	\-mx=5	\-mx=9
+.TE
+.PP
+Memory-hungry modes
+.RB ( "zstd \-\-ultra" ", " "xz \-e" )
+are never used.
+.SH REFUSALS
+.B c
+refuses an existing output (without
+.BR \-\-force ),
+an output that is a directory, an output inside one of the inputs, an
+output that is also an input, a missing output directory, two inputs with
+the same name, and
+.B /
+as an input.
+.SH PROGRESS
+On a terminal at least 40 columns wide, and only at normal verbosity, a live
+progress display appears after 250 ms and is erased when the archive is done.
+It shows
+.B finishing\&...
+once all input has been read but the backend is still compressing.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Creation failed, or the output already exists.
+.TP
+.B 2
+Usage error.
+.TP
+.B 3
+Missing or unreadable input, or an invalid output path.
+.TP
+.B 4
+A required program is not installed.
+.TP
+.B 128+n
+Interrupted by signal
+.IR n ,
+after cleaning up.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+If set and not empty, disables color.
+.TP
+.B TERM
+Color and the progress display are off when unset or
+.BR dumb .
+.SH EXAMPLES
+.EX
+c backup.tar.zst ./project
+c -b backup.tar.xz ./project
+c --exclude node_modules --exclude \(aq*.o\(aq src.zip ./src
+c -t zip release.pkg ./dist
+.EE
+.SH SEE ALSO
+.BR x (1),
+.BR tar (1),
+.BR zip (1),
+.BR 7z (1)

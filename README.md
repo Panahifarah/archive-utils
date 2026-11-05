@@ -103,7 +103,7 @@ code itself.
 
 ```sh
 make check      # gofmt, go vet, staticcheck (if installed), all tests
-make install    # builds static binaries and installs them to ~/.local/bin
+make install    # static binaries to ~/.local/bin, man pages to ~/.local/share/man
 make uninstall
 ```
 
@@ -334,6 +334,7 @@ exit status is 1.
 
 ```
 cmd/x, cmd/c        entry points (one line each)
+man/                x(1) and c(1) manual pages
 internal/cli        GNU-style option parser, logger, exit codes, signal-aware main
 internal/proc       runs backend pipelines (pipefail semantics; SIGTERM on cancel)
 internal/fsx        no-replace rename, read-only-safe move, merge and removal

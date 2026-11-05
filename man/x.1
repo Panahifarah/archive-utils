@@ -1,0 +1,137 @@
+.TH X 1 2026-11-05 "archive-utils 1.0.0" "User Commands"
+.SH NAME
+x \- extract archives and compressed files safely
+.SH SYNOPSIS
+.B x
+.RI [ options ]
+.I archive
+.RI [ archive ...]
+.SH DESCRIPTION
+.B x
+extracts archives and compressed files through established tools
+.RB ( bsdtar ,
+7-Zip and the standard decompressors).
+Every input and the destination are validated before anything is extracted.
+Each archive is extracted into a private staging directory inside the
+destination and moved into place only after the backend succeeds, so a
+corrupt, unsafe or interrupted extraction leaves nothing behind.
+Source archives are never modified or removed.
+.PP
+Results are placed by one rule for every format:
+.TP
+one top-level entry
+.IR DEST / entry
+.TP
+several top-level entries
+.IR DEST / name /,
+where
+.I name
+is the archive name without its extension
+.TP
+no entries
+nothing is created (a warning is printed)
+.TP
+a compressed file \fIname\fR.gz
+.IR DEST / name
+.SH OPTIONS
+.TP
+.BR \-d ", " \-\-dest " \fIDIR\fR"
+Extract into
+.I DIR
+(created if missing; default: the current directory).
+.TP
+.BR \-f ", " \-\-force
+Replace existing files and merge into existing directories.
+A file never replaces a directory or the reverse, symlinks in the
+destination are never followed, and the source archive is never overwritten.
+.TP
+.BR \-k ", " \-\-keep
+Keep source archives. This is always the case; the option is accepted for habit.
+.TP
+.BR \-q ", " \-\-quiet
+Print errors only.
+.TP
+.BR \-v ", " \-\-verbose
+List extracted entries.
+.TP
+.BR \-h ", " \-\-help
+Show help and exit.
+.TP
+.B \-\-version
+Show the version and exit.
+.PP
+Options may follow operands,
+.B \-\-
+ends options, short options may be combined
+.RB ( \-qf ),
+and values may be attached
+.RB ( \-dDIR ", " \-\-dest=DIR ).
+.SH FORMATS
+.TP
+.B bsdtar
+\&.tar, .tar.gz, .tgz, .tar.bz2, .tbz2, .tbz, .tar.xz, .txz, .tar.zst, .tzst,
+\&.tar.lzma, .zip, .jar, .war, .ear, .cab, .cpio, .iso (ISO 9660),
+\&.deb (payload only), .rpm (payload only)
+.TP
+.B 7-Zip
+\&.7z, .rar, .iso images that contain a UDF filesystem
+.TP
+.BR gzip ", " bzip2 ", " xz ", " zstd
+\&.gz, .Z, .bz2, .xz, .lzma, .zst
+.PP
+Extensions are matched case-insensitively.
+A missing backend is reported by name.
+.SH SAFETY
+bsdtar refuses entries containing
+.BR .. ,
+including hard-link targets, refuses to extract through symlinks, and strips
+a leading
+.BR / .
+7-Zip rewrites such paths so that entries stay inside the output directory.
+Ownership recorded in archives is ignored.
+.SH PROGRESS
+On a terminal at least 40 columns wide, and only at normal verbosity, a live
+progress display (bar, data, speed, ETA) appears after 250 ms and is erased
+when the extraction ends.
+Set
+.B NO_COLOR
+to draw it without color.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+An extraction failed, or a result would overwrite an existing path.
+.TP
+.B 2
+Usage error.
+.TP
+.B 3
+Missing, unreadable or unsupported input, or an invalid destination.
+.TP
+.B 4
+A required program is not installed.
+.TP
+.B 128+n
+Interrupted by signal
+.IR n ,
+after cleaning up.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+If set and not empty, disables color.
+.TP
+.B TERM
+Color and the progress display are off when unset or
+.BR dumb .
+.SH EXAMPLES
+.EX
+x project-1.0.tar.gz          # -> ./project-1.0/
+x -d /tmp/out a.zip b.7z      # both into /tmp/out
+x -f update.tar.zst           # merge into an existing tree
+.EE
+.SH SEE ALSO
+.BR c (1),
+.BR bsdtar (1),
+.BR 7z (1)
