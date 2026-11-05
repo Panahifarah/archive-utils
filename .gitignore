@@ -1,1 +1,4 @@
 build/
+# makepkg output in packaging/aur
+packaging/aur/*/
+packaging/aur/*.pkg.tar.*
