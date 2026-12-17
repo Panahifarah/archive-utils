@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"src.panahifar.ir/ahp/archive-utils/internal/proc"
+	"github.com/Panahifarah/archive-utils/internal/proc"
 
 	"golang.org/x/sys/unix"
 )

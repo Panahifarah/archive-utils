@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"src.panahifar.ir/ahp/archive-utils/internal/cli"
+	"github.com/Panahifarah/archive-utils/internal/cli"
 )
 
 func TestTypeFromName(t *testing.T) {

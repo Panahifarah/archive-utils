@@ -14,8 +14,8 @@ import (
 )
 
 // Version is reported by --version. Override with
-// -ldflags "-X src.panahifar.ir/ahp/archive-utils/internal/cli.Version=...".
-var Version = "1.0.0"
+// -ldflags "-X github.com/Panahifarah/archive-utils/internal/cli.Version=...".
+var Version = "1.0.1"
 
 // Exit statuses shared by x and c.
 const (

@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"src.panahifar.ir/ahp/archive-utils/internal/fsx"
+	"github.com/Panahifarah/archive-utils/internal/fsx"
 )
 
 var xBin, cBin string
@@ -29,7 +29,7 @@ func TestMain(m *testing.M) {
 		}
 		defer fsx.RemoveAll(dir)
 		for _, name := range []string{"x", "c"} {
-			build := exec.Command("go", "build", "-o", filepath.Join(dir, name), "src.panahifar.ir/ahp/archive-utils/cmd/"+name)
+			build := exec.Command("go", "build", "-o", filepath.Join(dir, name), "github.com/Panahifarah/archive-utils/cmd/"+name)
 			build.Stdout, build.Stderr = os.Stderr, os.Stderr
 			if err := build.Run(); err != nil {
 				fmt.Fprintln(os.Stderr, "building", name+":", err)

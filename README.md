@@ -109,6 +109,15 @@ make uninstall
 
 Use `make install PREFIX=/usr/local` (as root) for a system-wide install.
 
+Prebuilt static binaries for x86_64 and arm64 are on the
+[releases page](https://github.com/Panahifarah/archive-utils/releases). With a Go
+toolchain:
+
+```sh
+go install github.com/Panahifarah/archive-utils/cmd/x@latest
+go install github.com/Panahifarah/archive-utils/cmd/c@latest
+```
+
 ### Arch Linux package
 
 An AUR package, `archive-utils`, is maintained separately from this

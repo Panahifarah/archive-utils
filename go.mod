@@ -1,4 +1,4 @@
-module src.panahifar.ir/ahp/archive-utils
+module github.com/Panahifarah/archive-utils
 
 go 1.26.0
 

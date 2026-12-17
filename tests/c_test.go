@@ -108,7 +108,7 @@ func TestCHelpAndVersion(t *testing.T) {
 	if r := w.c("-h").wantStatus(0); !strings.HasPrefix(r.stdout, "Usage: c") {
 		t.Fatalf("help: %q", r.stdout)
 	}
-	if r := w.c("--version").wantStatus(0); r.stdout != "c 1.0.0\n" {
+	if r := w.c("--version").wantStatus(0); r.stdout != "c 1.0.1\n" {
 		t.Fatalf("version: %q", r.stdout)
 	}
 }

@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"strings"
 
-	"src.panahifar.ir/ahp/archive-utils/internal/proc"
-	"src.panahifar.ir/ahp/archive-utils/internal/progress"
+	"github.com/Panahifarah/archive-utils/internal/proc"
+	"github.com/Panahifarah/archive-utils/internal/progress"
 )
 
 // Each backend extracts an archive into an empty staging directory. Their

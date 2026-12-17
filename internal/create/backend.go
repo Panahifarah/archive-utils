@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"src.panahifar.ir/ahp/archive-utils/internal/proc"
-	"src.panahifar.ir/ahp/archive-utils/internal/progress"
+	"github.com/Panahifarah/archive-utils/internal/proc"
+	"github.com/Panahifarah/archive-utils/internal/progress"
 )
 
 // input is one validated input.

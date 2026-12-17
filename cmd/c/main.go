@@ -2,8 +2,8 @@
 package main
 
 import (
-	"src.panahifar.ir/ahp/archive-utils/internal/cli"
-	"src.panahifar.ir/ahp/archive-utils/internal/create"
+	"github.com/Panahifarah/archive-utils/internal/cli"
+	"github.com/Panahifarah/archive-utils/internal/create"
 )
 
 func main() { cli.Main("c", create.Run) }

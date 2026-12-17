@@ -73,7 +73,7 @@ func TestXHelpAndVersion(t *testing.T) {
 	if r := w.x("--help").wantStatus(0).wantNoStderr(); !strings.HasPrefix(r.stdout, "Usage: x") {
 		t.Fatalf("help: %q", r.stdout)
 	}
-	if r := w.x("--version").wantStatus(0); r.stdout != "x 1.0.0\n" {
+	if r := w.x("--version").wantStatus(0); r.stdout != "x 1.0.1\n" {
 		t.Fatalf("version: %q", r.stdout)
 	}
 }

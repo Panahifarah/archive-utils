@@ -25,10 +25,10 @@ import (
 	"strings"
 	"syscall"
 
-	"src.panahifar.ir/ahp/archive-utils/internal/cli"
-	"src.panahifar.ir/ahp/archive-utils/internal/fsx"
-	"src.panahifar.ir/ahp/archive-utils/internal/proc"
-	"src.panahifar.ir/ahp/archive-utils/internal/progress"
+	"github.com/Panahifarah/archive-utils/internal/cli"
+	"github.com/Panahifarah/archive-utils/internal/fsx"
+	"github.com/Panahifarah/archive-utils/internal/proc"
+	"github.com/Panahifarah/archive-utils/internal/progress"
 
 	"golang.org/x/sys/unix"
 )
